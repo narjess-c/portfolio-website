@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narjess Alqattan — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* HOME PAGE SPECIFIC STYLES */
+    .hero {
+      background: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(232,96,154,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(232,96,154,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: var(--white);
+      margin-bottom: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .hero h1 .name-pink {
+      color: var(--pink);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 30px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--pink);
+      background: rgba(232,96,154,0.1);
+    }
+
+    .btn-pink {
+      background: var(--pink);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 30px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-pink:hover {
+      background: #d0457f;
+      transform: translateY(-2px);
+    }
+
+    /* SCROLL INDICATOR */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.3);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* SNAPSHOT SECTION */
+    .snapshot {
+      background: var(--white);
+      padding: 5rem 2rem;
+    }
+
+    .snapshot-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .snap-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .snap-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(13,27,62,0.09);
+    }
+
+    .snap-icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .snap-card h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .snap-card p {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+    }
+
+    /* FEATURED SECTION */
+    .featured-bg {
+      background: var(--pink-pale);
+      padding: 5rem 2rem;
+    }
+
+    .cta-strip {
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 3rem;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-strip h2 {
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-strip p {
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER & NAV -->
+  <header>
+    <nav>
+      <a href="index.html" class="nav-logo">Narjess <span>Alqattan</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Welcome to my portfolio</p>
+      <h1>Hi, I'm <span class="name-pink">Narjess</span><br>Alqattan</h1>
+      <p class="hero-sub">
+        Diploma of IT student passionate about cybersecurity — learning to protect
+        the digital world, one concept at a time.
+      </p>
+      <div class="hero-buttons">
+        <a href="about.html" class="btn-pink">About me</a>
+        <a href="projects.html" class="btn-outline">My projects</a>
+      </div>
+    </div>
+    <div class="scroll-hint">↓ scroll</div>
+  </section>
+
+  <!-- SNAPSHOT CARDS -->
+  <section class="snapshot">
+    <div class="snapshot-inner">
+      <h2 class="section-title">What I'm <span>about</span></h2>
+      <div class="section-line"></div>
+      <div class="snapshot-grid">
+        <div class="snap-card">
+          <div class="snap-icon">🔐</div>
+          <h3>Cybersecurity</h3>
+          <p>Studying threats, risks, cryptography, network security and digital forensics.</p>
+        </div>
+        <div class="snap-card">
+          <div class="snap-icon">💻</div>
+          <h3>IT Studies</h3>
+          <p>Diploma of IT at La Trobe College Australia — building a strong technical foundation.</p>
+        </div>
+        <div class="snap-card">
+          <div class="snap-icon">🌱</div>
+          <h3>Always Learning</h3>
+          <p>Committed to growing my skills and staying up to date in a fast-moving industry.</p>
+        </div>
+        <div class="snap-card">
+          <div class="snap-icon">🎯</div>
+          <h3>Goals</h3>
+          <p>Aiming for a career in cybersecurity — protecting people and systems from digital threats.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="featured-bg">
+    <div class="cta-strip">
+      <h2>Want to get in touch?</h2>
+      <p>I'm open to connecting, collaborating and learning from others in the industry.</p>
+      <a href="contact.html" class="btn-primary">Contact me</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-social">
+      <a href="https://www.linkedin.com" target="_blank" title="LinkedIn">in</a>
+      <a href="https://www.github.com" target="_blank" title="GitHub">gh</a>
+      <a href="https://www.instagram.com" target="_blank" title="Instagram">ig</a>
+      <a href="https://www.tiktok.com" target="_blank" title="TikTok">tt</a>
+    </div>
+    <p>&copy; 2025 Narjess Alqattan. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
